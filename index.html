@@ -1,125 +1,590 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Happy Birthday Jiya!</title>
-    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>25 September — Always Remembering You, Jiya</title>
+  <meta name="description" content="An interactive archival keepsake and birthday celebration dedicated to Jiya for 25 September, featuring an interactive cake, magic gift box, sealed letters, curated memory gallery, live night sky constellation, sky lanterns, and acoustic music box.">
+  <meta property="og:title" content="25 September — Always Remembering You, Jiya">
+  <meta property="og:description" content="An interactive archival keepsake dedicated to Jiya for 25 September — with blowable candles, gift surprises, sealed letters, illustrated memories, sky lanterns, and music box melodies.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
 </head>
-<body>
+<body data-stage="prologue">
 
-    <div id="dark-room">
-        <div class="switch-container">
-            <button id="light-switch"></button>
-            <p class="switch-text">Turn On Lights</p>
+  <!-- Fullscreen Celebration Canvas (Golden Confetti & Rose Petals, idle at 0% CPU) -->
+  <canvas id="celebration-canvas" class="celebration-overlay" aria-hidden="true"></canvas>
+
+  <!-- =========================================================
+       PROLOGUE: THE MIDNIGHT THRESHOLD (Upgraded Dark Room)
+       ========================================================= -->
+  <section id="prologue-veil" class="prologue-veil" aria-label="Midnight room entrance">
+    <div class="prologue-stars" aria-hidden="true"></div>
+    <div class="prologue-inner">
+      <p class="prologue-kicker" data-i18n="prologueKicker">25 September · A Keepsake for Jiya</p>
+      <h1 class="prologue-title" data-i18n="prologueTitle">Some dates never fade from the calendar.</h1>
+      <p class="prologue-body" data-i18n="prologueBody">
+        Every year, when September turns golden, my thoughts return to you. Switch on the light to step inside the little world I built for you.
+      </p>
+
+      <div class="switch-assembly">
+        <div class="switch-plate">
+          <button
+            id="light-switch"
+            type="button"
+            class="brass-switch"
+            aria-label="Turn On Lights"
+          >
+            <span class="brass-toggle" aria-hidden="true"></span>
+          </button>
         </div>
+        <button id="light-switch-text-btn" type="button" class="prologue-cta" data-i18n="prologueButton">
+          Turn On Lights
+        </button>
+      </div>
     </div>
+  </section>
 
-    <div id="main-content">
-        
-        <div id="mascot">
-            <span class="mascot-emoji">🧸</span>
-            <div class="mascot-dialogue">Happy Birthday Jiya! <br> Click the gift box! 🎁</div>
+  <!-- =========================================================
+       MAIN ARCHIVAL KEEPSAKE EXPERIENCE
+       ========================================================= -->
+  <div id="keepsake-app" class="keepsake-app" aria-hidden="true">
+
+    <!-- 3-Zone Top Navigation Bar -->
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="#hero" class="brand-wordmark">25 September</a>
+
+        <nav class="main-nav" aria-label="Primary sections">
+          <a href="#celebration" class="nav-link" data-i18n="navCelebration">Celebration</a>
+          <a href="#letters" class="nav-link" data-i18n="navLetter">Letters</a>
+          <a href="#memories" class="nav-link" data-i18n="navMemories">Memories</a>
+          <a href="#night-sky" class="nav-link" data-i18n="navSky">Night Sky</a>
+          <a href="#music-box" class="nav-link" data-i18n="navMusic">Music Box</a>
+        </nav>
+
+        <div class="header-action">
+          <button id="sound-toggle-btn" type="button" class="btn-header" aria-pressed="false">
+            <span id="sound-toggle-label" data-i18n="soundOff">Enable Sound</span>
+          </button>
         </div>
+      </div>
+      <div class="reading-progress-track" aria-hidden="true">
+        <div id="reading-progress-bar" class="reading-progress-bar"></div>
+      </div>
+    </header>
 
-        <section class="wrap">
-            
-            <section class="gift" id="giftBox">
-                <div class="giftcard" id="giftCard">Happy Birthday<br />Jiya</div>
-                
-                <section class="gift_top">
-                    <div class="ribbon_right"></div>
-                    <div class="ribbon_left"></div>
-                    <div class="gift_box_top"></div>
-                    <div class="gift_ribbon_left"></div>
-                </section>
-                <div class="gift_ribbon_center"></div>
-                <div class="gift_box_bottom_top"></div>
-                
-                <div class="gift_box_bottom">
-                    <div class="gift_box_bottom_ribbon" id="ribbon1"></div>
-                    <div class="gift_box_bottom_ribbon" id="ribbon2"></div>
-                    <div class="gift_box_bottom_ribbon" id="ribbon3"></div>
-                    <div class="gift_box_bottom_ribbon" id="ribbon4"></div>
-                </div>
-            </section>
-            
-            <section class="cake">
-                
-                <div class="birthday_age">
-                    <div class="age_digit">
-                        <div class="age_flame flame-1"></div>
-                        <span>1</span>
-                    </div>
-                    <div class="age_digit">
-                        <div class="age_flame flame-2"></div>
-                        <span>8</span>
-                    </div>
-                </div>
-                
-                <section class="cake_top2">
-                    <section class="cake_top1_creams">
-                        <div class="cake_top1_cream1"></div><div class="cake_top1_cream2"></div><div class="cake_top1_cream3"></div>
-                        <div class="cake_top1_cream4"></div><div class="cake_top1_cream5"></div><div class="cake_top1_cream6"></div>
-                        <div class="cake_top1_cream7"></div><div class="cake_top1_cream8"></div><div class="cake_top1_cream9"></div>
-                        <div class="cake_top1_cream10"></div><div class="cake_top1_cream11"></div><div class="cake_top1_cream12"></div>
-                        <div class="cake_top1_cream13"></div>
-                    </section>
-                </section>
-                
-                <section class="cake_top1">
-                    <div class="cherry" id="cherry1"></div><div class="cherry" id="cherry2"></div><div class="cherry" id="cherry3"></div>
-                    <div class="cherry" id="cherry4"></div><div class="cherry" id="cherry5"></div>
-                    <section class="circles">
-                        <div class="cake_circle" id="circle1"></div><div class="cake_circle" id="circle2"></div>
-                        <div class="cake_circle" id="circle3"></div><div class="cake_circle" id="circle4"></div>
-                        <div class="cake_circle" id="circle5"></div>
-                    </section>
-                </section>
-                
-                <section class="cake_bottom3">
-                    <section class="cake_bottom3_creams">
-                        <div class="cake_bottom3_cream1"></div><div class="cake_bottom3_cream2"></div><div class="cake_bottom3_cream3"></div>
-                        <div class="cake_bottom3_cream4"></div><div class="cake_bottom3_cream5"></div><div class="cake_bottom3_cream6"></div>
-                        <div class="cake_bottom3_cream7"></div><div class="cake_bottom3_cream8"></div><div class="cake_bottom3_cream9"></div>
-                        <div class="cake_bottom3_cream10"></div><div class="cake_bottom3_cream11"></div><div class="cake_bottom3_cream12"></div>
-                        <div class="cake_bottom3_cream13"></div><div class="cake_bottom3_cream14"></div><div class="cake_bottom3_cream15"></div>
-                        <div class="cake_bottom3_cream16"></div><div class="cake_bottom3_cream17"></div><div class="cake_bottom3_cream18"></div>
-                        <div class="cake_bottom3_cream19"></div><div class="cake_bottom3_cream20"></div><div class="cake_bottom3_cream21"></div>
-                        <div class="cake_bottom3_cream22"></div><div class="cake_bottom3_cream23"></div>
-                    </section>
-                </section>
-                
-                <section class="cake_bottom2">
-                    <section class="cake_bottom1_creams">
-                        <div class="cake_bottom1_cream1"></div><div class="cake_bottom1_cream2"></div>
-                        <div class="cake_bottom1_cream3"></div><div class="cake_bottom1_cream4"></div>
-                    </section>
-                </section>
-                <div class="cake_bottom"></div>
-            </section>
-            <div class="line"></div>
-        </section>
+    <main id="main-content">
 
-        <div id="polaroid-gallery" class="hidden">
-            <div class="polaroid p1">
-                <div class="polaroid-pic">🎂</div>
-                <span>Sweet Memory</span>
+      <!-- =====================================================
+           HERO: SPLIT EDITORIAL + 25 SEPTEMBER TIMEKEEPER
+           ===================================================== -->
+      <section id="hero" class="hero-section">
+        <div class="container">
+          <div class="hero-toolbar">
+            <p class="kicker-text" data-i18n="heroKicker">25 September · Dedicated to Jiya</p>
+            <div class="segmented-control" role="group" aria-label="Language selection">
+              <button type="button" class="seg-btn active" data-lang="en" aria-pressed="true">English</button>
+              <button type="button" class="seg-btn" data-lang="hi" aria-pressed="false">Hinglish</button>
             </div>
-            <div class="polaroid p2">
-                <div class="polaroid-pic">🥳</div>
-                <span>Smile!</span>
+          </div>
+
+          <div class="hero-split">
+            <div class="hero-copy">
+              <h1 class="hero-headline" data-i18n="heroTitle">Always Remembering You, Jiya</h1>
+              <p class="hero-lead" data-i18n="heroLead">
+                Time moves forward, cities and seasons change, yet 25 September always feels like home. Whenever you miss us or just want a quiet smile, open this page — every lantern, candle, and note here belongs to you.
+              </p>
+              <div class="hero-actions">
+                <a href="#celebration" class="btn-primary" data-i18n="heroCtaPrimary">Begin Celebration</a>
+                <a href="#letters" class="btn-secondary" data-i18n="heroCtaSecondary">Read Your Letter</a>
+              </div>
             </div>
-            <div class="polaroid p3">
-                <div class="polaroid-pic">💖</div>
-                <span>Best Day</span>
+
+            <figure class="hero-media-frame">
+              <img
+                src="./src/assets/images/hero_september_lanterns_1797039478890.jpg"
+                alt="Warm autumn twilight courtyard with glowing golden paper lanterns drifting into a September evening sky"
+                class="hero-image"
+                referrerpolicy="no-referrer"
+              >
+              <figcaption class="figure-caption">
+                Fig. 01 — Evening lanterns rising into the September twilight sky.
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Full-Width Tabular 25 September Timekeeper Strip -->
+          <div class="timekeeper-strip" aria-label="25 September live countdown">
+            <div class="timekeeper-primary">
+              <p id="clock-status-label" class="timekeeper-label" data-i18n="clockLabelNext">Until Next 25 September</p>
+              <div class="clock-digits" aria-live="off">
+                <div class="clock-unit">
+                  <span id="clock-days" class="clock-num">000</span>
+                  <span class="clock-cap" data-i18n="clockDays">Days</span>
+                </div>
+                <span class="clock-sep" aria-hidden="true">:</span>
+                <div class="clock-unit">
+                  <span id="clock-hours" class="clock-num">00</span>
+                  <span class="clock-cap" data-i18n="clockHours">Hours</span>
+                </div>
+                <span class="clock-sep" aria-hidden="true">:</span>
+                <div class="clock-unit">
+                  <span id="clock-minutes" class="clock-num">00</span>
+                  <span class="clock-cap" data-i18n="clockMinutes">Min</span>
+                </div>
+                <span class="clock-sep" aria-hidden="true">:</span>
+                <div class="clock-unit">
+                  <span id="clock-seconds" class="clock-num">00</span>
+                  <span class="clock-cap" data-i18n="clockSeconds">Sec</span>
+                </div>
+              </div>
             </div>
+
+            <div class="timekeeper-meta">
+              <div class="meta-stat">
+                <span class="meta-stat-label" data-i18n="clockSinceLabel">Days Since Last 25 Sept</span>
+                <span id="days-since-last" class="meta-stat-val">0</span>
+              </div>
+              <div class="meta-stat">
+                <span class="meta-stat-label">Calendar Note</span>
+                <span class="meta-stat-val-text" data-i18n="clockSeasonLabel">Autumn Equinox · Libra Sky</span>
+              </div>
+              <button id="celebrate-now-btn" type="button" class="btn-outline" data-i18n="celebrateNowBtn">
+                Launch Celebration
+              </button>
+            </div>
+          </div>
         </div>
+      </section>
 
+      <!-- =====================================================
+           CHAPTER 01: THE CELEBRATION TABLE (CAKE, GIFT, BEAR)
+           ===================================================== -->
+      <section id="celebration" class="editorial-section">
+        <div class="container">
+          <div class="section-header">
+            <p class="kicker-text" data-i18n="stageKicker">Chapter 01 · The Celebration Table</p>
+            <h2 class="section-title" data-i18n="stageTitle">Make a Wish &amp; Open Your Keepsake Box</h2>
+            <p class="section-subtitle" data-i18n="stageSubtitle">
+              Tap each candle flame to blow it out, or click the ribboned gift box to uncover five little promises saved inside for you.
+            </p>
+          </div>
+
+          <div class="celebration-grid">
+            <!-- Left Interactive Stage: Artisan Cake -->
+            <div class="stage-panel">
+              <div class="cake-stage">
+                <div class="candles-row" aria-label="Birthday candles">
+                  <div class="candle-unit" data-candle="1">
+                    <button
+                      type="button"
+                      id="candle-flame-1"
+                      class="candle-flame-btn lit"
+                      aria-label="Blow out candle 1"
+                      aria-pressed="false"
+                    >
+                      <span class="flame-visual" aria-hidden="true"></span>
+                      <span class="smoke-wisp" aria-hidden="true"></span>
+                    </button>
+                    <span class="candle-numeral" aria-hidden="true">1</span>
+                  </div>
+                  <div class="candle-unit" data-candle="8">
+                    <button
+                      type="button"
+                      id="candle-flame-2"
+                      class="candle-flame-btn lit"
+                      aria-label="Blow out candle 8"
+                      aria-pressed="false"
+                    >
+                      <span class="flame-visual" aria-hidden="true"></span>
+                      <span class="smoke-wisp" aria-hidden="true"></span>
+                    </button>
+                    <span class="candle-numeral" aria-hidden="true">8</span>
+                  </div>
+                </div>
+
+                <!-- Custom Crafted 3-Tier Editorial SVG Cake -->
+                <svg class="cake-svg" viewBox="0 0 360 220" role="img" aria-label="Three-tier strawberry and golden celebration cake">
+                  <!-- Stand Plate -->
+                  <ellipse cx="180" cy="206" rx="158" ry="10" fill="#E7DFD3"/>
+                  <rect x="34" y="196" width="292" height="8" rx="4" fill="#D5C8B8"/>
+                  <!-- Bottom Tier -->
+                  <rect x="46" y="132" width="268" height="64" rx="10" fill="#6D4530"/>
+                  <rect x="180" y="132" width="134" height="64" rx="10" fill="#5A3725"/>
+                  <path d="M46 142 Q46 132 56 132 L304 132 Q314 132 314 142 L314 152 Q298 164 282 152 Q266 170 250 154 Q234 176 218 153 Q202 168 186 154 Q170 175 154 153 Q138 168 122 153 Q106 172 90 154 Q74 166 58 152 L46 152 Z" fill="#E27A8A"/>
+                  <!-- Middle Tier -->
+                  <rect x="82" y="74" width="196" height="58" rx="9" fill="#E6A94C"/>
+                  <rect x="180" y="74" width="98" height="58" rx="9" fill="#D49234"/>
+                  <path d="M82 94 Q98 112 114 94 Q130 112 146 94 Q162 112 178 94 Q194 112 210 94 Q226 112 242 94 Q258 112 278 94" fill="none" stroke="#FAF3E6" stroke-width="6" stroke-linecap="round"/>
+                  <!-- Berries -->
+                  <circle cx="104" cy="70" r="7" fill="#B83B4A"/>
+                  <circle cx="142" cy="70" r="7" fill="#B83B4A"/>
+                  <circle cx="180" cy="70" r="7" fill="#B83B4A"/>
+                  <circle cx="218" cy="70" r="7" fill="#B83B4A"/>
+                  <circle cx="256" cy="70" r="7" fill="#B83B4A"/>
+                  <!-- Top Tier -->
+                  <rect x="122" y="20" width="116" height="54" rx="8" fill="#6D4530"/>
+                  <rect x="180" y="20" width="58" height="54" rx="8" fill="#5A3725"/>
+                  <path d="M122 28 Q122 20 130 20 L230 20 Q238 20 238 28 L238 38 Q226 49 214 38 Q202 52 190 38 Q178 50 166 38 Q154 53 142 38 Q132 48 122 38 Z" fill="#D95B6E"/>
+                  <!-- Gold dots -->
+                  <circle cx="78" cy="176" r="3" fill="#F4D399"/>
+                  <circle cx="116" cy="180" r="3" fill="#F4D399"/>
+                  <circle cx="158" cy="176" r="3" fill="#F4D399"/>
+                  <circle cx="204" cy="180" r="3" fill="#F4D399"/>
+                  <circle cx="246" cy="176" r="3" fill="#F4D399"/>
+                  <circle cx="284" cy="178" r="3" fill="#F4D399"/>
+                </svg>
+              </div>
+
+              <div class="stage-controls">
+                <p class="stage-caption" data-i18n="cakeCaption">Click each flame to blow out the candles</p>
+                <div class="control-row">
+                  <button id="blow-all-btn" type="button" class="btn-secondary-sm" data-i18n="blowAllBtn">Blow Out Candles</button>
+                  <button id="relight-btn" type="button" class="btn-ghost-sm" data-i18n="relightBtn">Relight Candles</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Interactive Stage: 3D Ribbon Gift Box + 5 Surprises -->
+            <div class="stage-panel">
+              <div class="gift-stage">
+                <button
+                  id="gift-box-btn"
+                  type="button"
+                  class="gift-box"
+                  aria-expanded="false"
+                  aria-label="Open keepsake gift box"
+                >
+                  <span class="gift-card-popup" aria-hidden="true">
+                    <span class="gift-card-date">25 Sept</span>
+                    <span class="gift-card-name">Happy Birthday<br>Jiya</span>
+                  </span>
+                  <span class="gift-lid" aria-hidden="true">
+                    <span class="gift-bow-left"></span>
+                    <span class="gift-bow-right"></span>
+                    <span class="gift-lid-bar"></span>
+                    <span class="gift-lid-ribbon"></span>
+                  </span>
+                  <span class="gift-base" aria-hidden="true">
+                    <span class="gift-base-ribbon"></span>
+                  </span>
+                </button>
+              </div>
+
+              <!-- Unlocked Surprise Drawer -->
+              <div id="gift-surprise-panel" class="gift-surprise-panel" hidden>
+                <p id="gift-surprise-code" class="surprise-code">Keepsake 01 / 05</p>
+                <h3 id="gift-surprise-title" class="surprise-title">The 25 September Promise</h3>
+                <p id="gift-surprise-body" class="surprise-body"></p>
+                <div class="control-row">
+                  <button id="next-gift-btn" type="button" class="btn-secondary-sm" data-i18n="nextGiftBtn">Next Surprise</button>
+                  <button id="close-gift-btn" type="button" class="btn-ghost-sm" data-i18n="closeGiftBtn">Close Box</button>
+                </div>
+              </div>
+
+              <div id="gift-closed-footer" class="stage-controls">
+                <p class="stage-caption" data-i18n="giftCaption">Click the gift box to open or reveal the next surprise</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Companion Bear Interactive Speech Strip -->
+          <div class="companion-bar" aria-live="polite">
+            <svg class="bear-svg" viewBox="0 0 88 88" role="img" aria-label="Keepsake teddy bear companion">
+              <circle cx="24" cy="24" r="12" fill="#9C6B43"/>
+              <circle cx="24" cy="24" r="6" fill="#D5A67E"/>
+              <circle cx="64" cy="24" r="12" fill="#9C6B43"/>
+              <circle cx="64" cy="24" r="6" fill="#D5A67E"/>
+              <circle cx="44" cy="46" r="28" fill="#B07D52"/>
+              <ellipse cx="44" cy="54" rx="14" ry="11" fill="#E8C9A9"/>
+              <circle cx="34" cy="42" r="3.2" fill="#231915"/>
+              <circle cx="54" cy="42" r="3.2" fill="#231915"/>
+              <ellipse cx="44" cy="50" rx="5" ry="3.5" fill="#3B2720"/>
+              <path d="M39 56 Q44 61 49 56" fill="none" stroke="#3B2720" stroke-width="2" stroke-linecap="round"/>
+              <path d="M31 73 L44 67 L57 73 L44 79 Z" fill="#B83B4A"/>
+            </svg>
+            <div class="companion-text-wrap">
+              <span class="companion-name">Companion Note · For Jiya</span>
+              <p id="companion-dialogue" class="companion-dialogue" data-i18n="bearDefault">
+                Happy Birthday, Jiya! Blow out the candles or open your gift box.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           CHAPTER 02: THE SEALED ARCHIVAL LETTERS
+           ===================================================== -->
+      <section id="letters" class="editorial-section section-tinted">
+        <div class="container">
+          <div class="section-header">
+            <p class="kicker-text" data-i18n="letterKicker">Chapter 02 · Sealed Archival Letters</p>
+            <h2 class="section-title" data-i18n="letterTitle">Words Kept Safe for 25 September</h2>
+            <p class="section-subtitle" data-i18n="letterSubtitle">
+              Three letters written for the moments I miss you most. Break the wax seal to unfold and read at your own pace.
+            </p>
+          </div>
+
+          <div class="letter-controls-row">
+            <div id="letter-tabs" class="segmented-control" role="tablist" aria-label="Choose a letter">
+              <!-- Populated by app.js -->
+            </div>
+          </div>
+
+          <!-- Sealed Envelope Gate -->
+          <div id="envelope-gate" class="envelope-gate">
+            <div class="envelope-visual">
+              <div class="envelope-flap" aria-hidden="true"></div>
+              <div class="wax-seal" aria-hidden="true">25 · IX</div>
+              <p class="envelope-label" data-i18n="sealLabel">Sealed for Jiya · 25 Sept</p>
+              <button id="open-seal-btn" type="button" class="btn-primary" data-i18n="openSealBtn">
+                Break Wax Seal &amp; Read
+              </button>
+            </div>
+          </div>
+
+          <!-- Unfolded Archival Letter Sheet -->
+          <article id="letter-sheet" class="letter-sheet" hidden>
+            <div class="letter-sheet-header">
+              <p id="letter-date-line" class="kicker-text">25 September · Written with all my heart</p>
+              <div class="letter-read-actions">
+                <button id="letter-typewriter-btn" type="button" class="btn-ghost-sm" data-i18n="typewriterBtn">
+                  Replay Gentle Reveal
+                </button>
+                <button id="letter-instant-btn" type="button" class="btn-ghost-sm" data-i18n="instantReadBtn">
+                  Show Full Letter
+                </button>
+              </div>
+            </div>
+
+            <div class="letter-body-column">
+              <h3 id="letter-salutation" class="letter-salutation">Dearest Jiya,</h3>
+              <div id="letter-paragraphs" class="letter-paragraphs"></div>
+              <p id="letter-closing" class="letter-closing"></p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           CHAPTER 03: CURATED MEMORY ARCHIVE & LIGHTBOX
+           ===================================================== -->
+      <section id="memories" class="editorial-section">
+        <div class="container">
+          <div class="section-header-split">
+            <div>
+              <p class="kicker-text" data-i18n="memoriesKicker">Chapter 03 · Curated Memory Archive</p>
+              <h2 class="section-title" data-i18n="memoriesTitle">Moments That Still Feel Like Yesterday</h2>
+              <p class="section-subtitle" data-i18n="memoriesSubtitle">
+                Illustrated keepsakes of the afternoons, rooftops, and laughter that never leave my heart. Click any frame to read the full memory.
+              </p>
+            </div>
+
+            <div id="memory-filters" class="segmented-control" role="group" aria-label="Filter memories">
+              <button type="button" class="seg-btn active" data-filter="all" aria-pressed="true" data-i18n="filterAll">All Memories</button>
+              <button type="button" class="seg-btn" data-filter="september" aria-pressed="false" data-i18n="filterSept">25 September</button>
+              <button type="button" class="seg-btn" data-filter="childhood" aria-pressed="false" data-i18n="filterChildhood">Childhood</button>
+              <button type="button" class="seg-btn" data-filter="favorites" aria-pressed="false" data-i18n="filterFavs">Saved Favorites</button>
+            </div>
+          </div>
+
+          <div id="memories-grid" class="memories-grid">
+            <!-- Rendered dynamically by app.js -->
+          </div>
+          <p id="memories-empty" class="empty-state-msg" hidden data-i18n="emptyFavs">
+            No favorite memories saved yet. Open any memory frame and click Save Favorite.
+          </p>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           CHAPTER 04: 25 SEPTEMBER NIGHT SKY & LANTERN SANCTUARY
+           ===================================================== -->
+      <section id="night-sky" class="sky-section">
+        <div class="container">
+          <div class="section-header-split sky-header">
+            <div>
+              <p class="kicker-text kicker-light" data-i18n="skyKicker">Chapter 04 · The 25 September Night Sky</p>
+              <h2 class="section-title title-light" data-i18n="skyTitle">Jiya’s Constellation &amp; Sky Lanterns</h2>
+              <p class="section-subtitle subtitle-light" data-i18n="skySubtitle">
+                Connect all nine stars of the September constellation to reveal hidden notes and trigger a meteor shower, or write your own wish and release a glowing lantern into the sky.
+              </p>
+            </div>
+
+            <div class="sky-counter">
+              <span class="sky-counter-label" data-i18n="skyProgressPrefix">Constellation Stars Lit</span>
+              <span id="star-progress-count" class="sky-counter-num">0 / 9</span>
+            </div>
+          </div>
+
+          <div class="sky-canvas-shell">
+            <canvas
+              id="sky-canvas"
+              class="sky-canvas"
+              data-testid="sky-observatory-canvas"
+              aria-label="Interactive 25 September night sky with nine constellation stars and floating wish lanterns"
+            ></canvas>
+            <div class="sky-overlay-note" aria-live="polite">
+              <span id="star-note-name" class="star-note-name">25 September Sky</span>
+              <p id="star-note-text" class="star-note-text" data-i18n="skyTapHint">
+                Click any bright star to illuminate its note, or tap empty sky for fireworks.
+              </p>
+            </div>
+          </div>
+
+          <!-- Accessible Star Selector Strip (Syncs directly with Canvas) -->
+          <div id="star-buttons-strip" class="star-buttons-strip" role="group" aria-label="Select constellation star">
+            <!-- Populated 01..09 by app.js -->
+          </div>
+
+          <!-- Sky Lantern Wish Composer + Saved Lantern Log -->
+          <div class="lantern-grid">
+            <form id="lantern-form" class="lantern-form" novalidate>
+              <label for="lantern-wish-input" class="lantern-label" data-i18n="lanternInputLabel">
+                Write a wish or memory for your lantern
+              </label>
+              <div class="lantern-input-row">
+                <input
+                  id="lantern-wish-input"
+                  type="text"
+                  maxlength="140"
+                  autocomplete="off"
+                  class="lantern-input"
+                  placeholder="e.g., Wishing for peace, joy, and our next reunion..."
+                >
+                <button type="submit" class="btn-amber" data-i18n="lanternSubmitBtn">Release Lantern</button>
+              </div>
+              <p id="lantern-form-feedback" class="form-feedback" role="status" aria-live="polite"></p>
+            </form>
+
+            <div class="lantern-log-panel">
+              <div class="lantern-log-header">
+                <h3 class="lantern-log-title" data-i18n="lanternLogTitle">Lanterns Floating in Your Sky</h3>
+                <span id="lantern-count-meta" class="lantern-count-meta">2 lanterns</span>
+              </div>
+              <ul id="lantern-log-list" class="lantern-log-list"></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           CHAPTER 05: ACOUSTIC MUSIC BOX & DOWNLOADABLE CARD
+           ===================================================== -->
+      <section id="music-box" class="editorial-section">
+        <div class="container">
+          <div class="section-header">
+            <p class="kicker-text" data-i18n="musicKicker">Chapter 05 · Acoustic Music Box &amp; Keepsake</p>
+            <h2 class="section-title" data-i18n="musicTitle">A Quiet Melody &amp; Card to Keep Forever</h2>
+            <p class="section-subtitle" data-i18n="musicSubtitle">
+              Listen to hand-crafted melodies synthesized right inside your browser, and download a framed 25 September keepsake card to save on your phone.
+            </p>
+          </div>
+
+          <div class="finale-grid">
+            <!-- Music Box Player -->
+            <div class="finale-panel">
+              <div class="music-visualizer" id="music-visualizer" aria-hidden="true">
+                <span class="viz-bar"></span><span class="viz-bar"></span><span class="viz-bar"></span>
+                <span class="viz-bar"></span><span class="viz-bar"></span><span class="viz-bar"></span>
+                <span class="viz-bar"></span><span class="viz-bar"></span><span class="viz-bar"></span>
+                <span class="viz-bar"></span><span class="viz-bar"></span><span class="viz-bar"></span>
+              </div>
+
+              <div id="track-list" class="track-list" role="radiogroup" aria-label="Select music box melody">
+                <!-- Populated by app.js -->
+              </div>
+
+              <div class="music-controls">
+                <button id="music-play-btn" type="button" class="btn-primary" data-i18n="playMelodyBtn">
+                  Play Melody
+                </button>
+              </div>
+            </div>
+
+            <!-- Printable / Downloadable Keepsake Card -->
+            <div class="finale-panel keepsake-card-panel">
+              <div class="card-preview-mini" aria-hidden="true">
+                <span class="card-preview-kicker">25 SEPTEMBER · FOR JIYA</span>
+                <span class="card-preview-title">Always Remembering You</span>
+                <span class="card-preview-divider"></span>
+                <span class="card-preview-sub">Constellation &amp; Personal Wish Print</span>
+              </div>
+
+              <h3 class="finale-card-title" data-i18n="cardTitle">Your 25 September Keepsake Card</h3>
+              <p class="finale-card-desc" data-i18n="cardDesc">
+                Generates a high-resolution archival card featuring your name, 25 September, and your latest wish.
+              </p>
+
+              <div class="card-download-row">
+                <button id="download-card-btn" type="button" class="btn-secondary" data-i18n="downloadCardBtn">
+                  Download Keepsake Card
+                </button>
+                <span id="download-status" class="download-status" role="status" aria-live="polite"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Quiet Archival Footer -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p class="footer-note" data-i18n="footerDedication">
+          Crafted with endless love for Jiya · Always remembering 25 September
+        </p>
+        <button id="replay-intro-btn" type="button" class="footer-link-btn" data-i18n="footerReplay">
+          Return to Midnight Intro
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- =========================================================
+       FULLSCREEN MEMORY LIGHTBOX MODAL
+       ========================================================= -->
+  <div
+    id="memory-lightbox"
+    class="lightbox-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="lightbox-title"
+    hidden
+  >
+    <div class="lightbox-dialog">
+      <div class="lightbox-topbar">
+        <span id="lightbox-meta" class="lightbox-meta">Plate 01 · 25 September</span>
+        <button id="lightbox-close-btn" type="button" class="lightbox-close" aria-label="Close memory viewer">
+          Close
+        </button>
+      </div>
+
+      <div id="lightbox-media-wrap" class="lightbox-media-wrap">
+        <img id="lightbox-img" src="" alt="" class="lightbox-img" referrerpolicy="no-referrer">
+      </div>
+
+      <div class="lightbox-content">
+        <h3 id="lightbox-title" class="lightbox-title"></h3>
+        <p id="lightbox-story" class="lightbox-story"></p>
+
+        <div class="lightbox-footer">
+          <button id="lightbox-fav-btn" type="button" class="btn-secondary-sm" aria-pressed="false">
+            Save Favorite
+          </button>
+          <div class="lightbox-nav">
+            <button id="lightbox-prev-btn" type="button" class="btn-ghost-sm" aria-label="Previous memory">Previous</button>
+            <button id="lightbox-next-btn" type="button" class="btn-ghost-sm" aria-label="Next memory">Next</button>
+          </div>
+        </div>
+      </div>
     </div>
+  </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
-    <script src="script.js"></script>
+  <script type="module" src="./js/app.js"></script>
 </body>
 </html>

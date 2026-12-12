@@ -1,0 +1,16 @@
+{
+  "name": "happy-birthday-jiya",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "build": "node --check server.js && node --check js/dateMath.js && node --check js/storage.js && node --check js/content.js && node --check js/audioEngine.js && node --check js/celebrationCanvas.js && node --check js/skyCanvas.js && node --check js/keepsakeCard.js && node --check js/app.js",
+    "lint": "node --check server.js && node --check js/dateMath.js && node --check js/storage.js && node --check js/content.js && node --check js/audioEngine.js && node --check js/celebrationCanvas.js && node --check js/skyCanvas.js && node --check js/keepsakeCard.js && node --check js/app.js",
+    "test": "node --test tests/core.test.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}

@@ -1,57 +1,123 @@
-# 🎉 Happy Birthday Jiya - Interactive Web Experience 🎂
+# 25 September — Always Remembering You, Jiya
 
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-
-Ek highly interactive, fully animated, aur responsive "Happy Birthday" greeting web application. Yeh project simple static greeting cards ko ek step aage le jaakar ek **mini-game/interactive experience** me badal deta hai.
-
-🔗 **Live Demo:** [Click Here to View the Magic!](https://pankajtiwari-art.github.io/happy-birthday-jiya/)
+> *"Kuch tareekhein sirf calendar par nahi likhi hoti — woh dil ke sabse kareeb, hamesha zinda rehti hain."*  
+> *"Some dates are not merely printed on a calendar — they live quietly inside the heart, forever."*
 
 ---
 
-## 🌟 About The Project
+## A Dedication for Jiya
 
-Yeh project ek surprise birthday greeting hai jo user ko engage karne ke liye banaya gaya hai. Page load hote hi ek "Dark Room" theme aati hai jahan user ko lights on karni padti hain. Uske baad ek smooth UI, beautiful animations, aur kai saare hidden surprises (jaise falling candies, polaroid photos, aur confetti) aate hain jo ek perfect virtual celebration ka feel dete hain.
+This project was created with endless love for my sister, **Jiya**, anchored around a date that never leaves my heart: **25 September**.
 
-Yeh project DOM manipulation, CSS Keyframes, CSS Flexbox, aur external JavaScript libraries ka ek behtareen combination hai.
+Life moves forward, cities change, and busy seasons come and go — yet every time September arrives, and on countless ordinary evenings in between, I find myself missing you deeply. I wanted to build something more lasting than a text message or a greeting card: a quiet, living corner on the internet that belongs completely to you.
 
----
-
-## ✨ Awesome Features
-
-* 💡 **Interactive Dark Room Intro:** Page start hote hi poora dark hota hai, sirf ek glowing "Light Switch" dikhta hai. Switch par click karte hi smooth fade-out animation ke sath lights on hoti hain.
-* 🧸 **Animated Teddy Mascot:** Lights on hote hi screen ke left side se ek cute animated Teddy bear chalte hue aata hai aur instructions deta hai.
-* 🎁 **Clickable Magic Gift Box:** Center me ek beautifully CSS se design kiya gaya 3D-looking gift box hai. Click karne par lid hawa me udta hai, aur andar se ek personalized "Happy Birthday Jiya" ka popup card smoothly bahar aata hai.
-* 🎊 **Confetti Blast:** Box khulte hi canvas-confetti library ka use karke ek realistic aur colorful confetti blast hota hai.
-* 🍬 **Dynamic Falling Candies:** Gift khulte hi top screen se random candies aur chocolates girne lagti hain. Exact 5 seconds baad naye candies aana band ho jate hain taaki screen clean rahe.
-* 📸 **Floating Polaroid Gallery:** Surprise ke taur par screen par 3 beautiful polaroid frames pop-up hote hain jo hover karne par zoom aur rotate hote hain.
-* 🎂 **Perfect Flexbox Age Alignment:** Cake ke top par CSS custom shapes se banaya gaya '18' number glow karta hai jisme animated flames hain jinhe click karke bujhaya ja sakta hai.
+Whenever you open this link — on **25 September**, on a late night when home feels far away, or on any afternoon when you just want to smile — know that every flickering candle, every glowing lantern, every illustrated memory, and every hidden star in this sky was crafted thinking of you.
 
 ---
 
-## 🛠️ File Structure
+## What Lives Inside This Keepsake
 
-* **index.html**: Poore project ka skeleton. Isme saare elements (gift box parts, cake tiers, dark room UI) bina kisi extra images ke structure kiye gaye hain.
-* **style.css**: Application ki jaan. Isme Flexbox for alignment, Z-index for layering, custom @keyframes for walking/floating animations, aur advanced transitions likhe gaye hain.
-* **script.js**: DOM manipulation ka logic. Click events, intervals (for candies), timers (for auto-stopping objects), aur UI classes toggle karne ka advanced code.
+1. **The Midnight Threshold (Interactive Light Switch)**  
+   The journey opens in a quiet starry dark room with a vintage brass light switch. Turning on the lights plays a warm chime and lifts the midnight curtain into a sunlit archival keepsake.
+
+2. **Live 25 September Timekeeper & Bilingual Reading (English / Hinglish)**  
+   A live tabular clock counts down every day, hour, minute, and second toward the next **25 September** (and switches automatically into a birthday banner when 25 September arrives), alongside a one-click **English / Hinglish** toggle across the entire experience.
+
+3. **Chapter 01 — The Celebration Table (Interactive Cake, 3D Gift Box & Companion Bear)**  
+   - **Blowable Birthday Candles:** Tap each flickering flame on the 3-tier strawberry-gold cake to blow it out with rising smoke wisps, trigger golden confetti, or relight the candles anytime.
+   - **3D Ribboned Keepsake Gift Box:** Open the gift box to lift the lid, pop up the embossed *25 September · Happy Birthday Jiya* card, and unlock **5 heartfelt keepsake surprises** saved inside.
+   - **Companion Bear:** Reacts live to every celebration moment.
+
+4. **Chapter 02 — Sealed Archival Letters**  
+   Three distinct letters sealed behind a `25 · IX` wax seal:
+   - *On 25 September*
+   - *When You Miss Home*
+   - *When You Need Strength*  
+   Includes both instant reading and a gentle word-by-word reveal.
+
+5. **Chapter 03 — Curated Memory Archive & Lightbox Gallery**  
+   Bespoke watercolor and gouache editorial illustrations paired with typographic memory plates, mood filters (*All Memories*, *25 September*, *Childhood*, *Saved Favorites*), keyboard-accessible fullscreen Lightbox viewer (`←`, `→`, `Esc`), and persistent favorites.
+
+6. **Chapter 04 — The 25 September Night Sky Observatory & Sky Lantern Sanctuary**  
+   - **Jiya's 9-Star Constellation:** Tap or click all 9 luminous stars across the September autumn sky (or use the star strip below) to connect the constellation, read 9 hidden star notes, and unlock a golden meteor shower.
+   - **Release a Sky Lantern:** Type a personal wish or memory and watch a glowing paper lantern physically rise into the night sky. Every released lantern is saved automatically in your browser so it greets you when you return.
+   - **Tap-to-Launch Fireworks:** Click anywhere in the open night sky for gentle golden and rose fireworks.
+
+7. **Chapter 05 — Acoustic Music Box & Downloadable 25 September Keepsake Card**  
+   - **Zero-Dependency Web Audio Music Box:** Real synthesized celesta melodies (*Happy Birthday Lullaby*, *25 September Nocturne*, and *Starlight Waltz*) generated cleanly inside the browser — no broken MP3 links.
+   - **Downloadable Keepsake Card:** Generates and downloads a print-ready high-resolution PNG card featuring the 25 September constellation, Jiya's name, and her latest lantern wish so she can save it on her phone forever.
 
 ---
 
-## 🚀 How to Run Locally
+## Publishing on GitHub Pages (Step-by-Step)
 
-1. Is repository ko clone karein: `git clone https://github.com/PankajTiwari-Art/happy-birthday-jiya.git`
-2. Apne computer par folder ko open karein.
-3. Kisi bhi modern web browser (Chrome, Firefox, Edge) me `index.html` file par double click karke open karein.
+This site is built with pure, zero-build-step standard web technologies (**HTML5, CSS3, native ES Modules, HTML5 Canvas, and Web Audio API**) with all relative asset paths (`./...`). That means **it works directly on GitHub Pages with zero build configuration and zero external backend**.
+
+Follow these simple steps to publish and share the live link with Jiya:
+
+1. **Push this repository to GitHub**  
+   Upload or push all files (`index.html`, `style.css`, `js/`, `src/assets/images/`, `README.md`) to your GitHub repository (for example, `25-september-jiya`).
+2. **Enable GitHub Pages**  
+   - Open your repository on GitHub.
+   - Go to **Settings** → **Pages** (in the left sidebar).
+   - Under **Build and deployment → Source**, choose **Deploy from a branch**.
+   - Select Branch: **`main`** and Folder: **`/ (root)`**, then click **Save**.
+3. **Share the Live Link**  
+   - Wait 1–2 minutes for GitHub to build your site.
+   - Your published URL will appear at the top of the Pages settings screen:  
+     `https://<your-username>.github.io/<your-repo-name>/`
+   - Open it once on your phone to test, and then send the link to Jiya!
 
 ---
 
-## 👨‍💻 About the Developer
+## Running Locally
 
-**Pankaj Tiwari**
-Ek developer jinhone multiple interactive games aur complex websites design aur develop ki hain. Yeh project frontend animations, creative logic building, aur DOM handling ko showcase karne ka ek badiya example hai.
+If you want to preview or edit locally on your computer:
 
-* **GitHub:** [@PankajTiwari-Art](https://github.com/PankajTiwari-Art)
+```bash
+npm install
+npm run dev
+```
+
+Then open `http://localhost:3000` in any modern desktop or mobile browser.
+
+To run the automated unit tests and syntax checks:
+
+```bash
+npm test
+npm run build
+```
 
 ---
-*Made with ❤️ and a lot of Code!*
+
+## Project Structure
+
+```text
+.
+├── index.html                 # Semantic 5-chapter archival keepsake markup
+├── style.css                  # Editorial design system, animations & responsive layout
+├── js/
+│   ├── app.js                 # Main interactive controller & accessibility bindings
+│   ├── content.js             # Bilingual (English & Hinglish) letters, memories & star notes
+│   ├── dateMath.js            # Pure 25 September live countdown & elapsed-day calculations
+│   ├── storage.js             # Safe localStorage persistence for favorites, stars & lanterns
+│   ├── audioEngine.js         # Zero-dependency Web Audio API music box & chimes
+│   ├── celebrationCanvas.js   # Idle-stopping golden confetti & rose-petal canvas overlay
+│   ├── skyCanvas.js           # Interactive 25 September constellation, lanterns & fireworks
+│   └── keepsakeCard.js        # High-resolution archival PNG card generator
+├── src/assets/images/         # Bespoke watercolor & gouache editorial illustrations
+├── tests/core.test.js         # Automated Node unit tests for date math, storage & content
+├── server.js                  # Lightweight local Express static server (port 3000)
+└── README.md                  # Dedication & publishing guide
+```
+
+---
+
+## Personalizing Later
+
+Want to add a new letter, edit a memory, or add another surprise inside the gift box before sharing?
+Open `js/content.js` — every letter, gift surprise, memory card, and constellation note is neatly organized in one place in both English and Hinglish.
+
+---
+
+*Built with love, nostalgia, and quiet gratitude — always remembering **25 September**, always remembering **Jiya**.*
